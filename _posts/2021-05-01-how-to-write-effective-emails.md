@@ -4,8 +4,8 @@ layout: article
 redirect_from:
   - /how-to-write-effective-emails/
 categories: [work]
-title: "비즈니스 이메일 예시와 본문 작성법: 요청·문의 메일 바로 쓰는 법"
-description: "정중한 요청 메일, 문의 메일, 발주 요청 메일을 두괄식으로 쓰는 법을 예시와 함께 정리했다. 한 메일 한 용건, 넘버링, 회신 기한, 서명까지."
+title: "비즈니스 메일 예시 3가지: 요청·문의·발주 메일 작성법"
+description: "정중한 요청, 문의, 발주 요청 메일 예시를 제목부터 본문까지 그대로 옮겨 쓸 수 있게 담았다. 첫 문단에 용건과 회신 기한을 넣는 두괄식 작성법도 함께 정리했다."
 subtitle: 메일만 보내면 호출당한다면? 이메일 작성법 점검이 필요하다
 date: 2021-05-01 14:30:00 +09:00
 feature: /assets/images/posting/how-to-write-effective-emails.jpg
