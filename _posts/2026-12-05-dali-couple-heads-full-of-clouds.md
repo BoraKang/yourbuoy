@@ -53,12 +53,6 @@ hero_image: /assets/images/thumbnail/2026-12-05_dali-couple-heads-full-of-clouds
 ## 마그리트의 입맞춤(Le Baiser)
 {: data-toc="마그리트 입맞춤"}
 
-이 그림은 마그리트의 그림이다. 2019년 브뤼셀 벨기에 왕립미술관에서 열린 〈Dalí & Magritte〉 전시의 도록이라서 두 사람의 그림이 같이 실려 있다.
-
-초록 들판 한가운데 돌 모양이 뚫려 있고 그 속에는 푸른 하늘과 황량한 흙바닥이 들어 있다. 어떤 프레임을 통해서 풍경이 보인다는 표현은 같다. 다만 달리 그림에서 풍경이 담긴 프레임이 사람의 형태라면 여기는 돌 모양이다. 나는 이걸 돌, 사물이 본 풍경이라 이해했다. 
-
-풍경에 위치한 사물 역시, 풍경에 위치한 것이 아니라 풍경을 보는 주체이기도 하다. 그리고 어떠한 순간에 그 돌조차 그 순간 그 풍경이 되어 남는다. 한 순간을 향유할 때, 사람뿐만이 아니라 사물도 스냅샷처럼 그 순간 자체가 되는 것이다.
-
 ![도록에 실린 르네 마그리트의 작품 입맞춤](/assets/images/posting/261205/magritte-le-baiser.jpg)
 {: .yb-artwork-image }
 
@@ -67,6 +61,12 @@ hero_image: /assets/images/thumbnail/2026-12-05_dali-couple-heads-full-of-clouds
   <p>1938 · 캔버스에 유채 · 60 × 74 cm</p>
   <p>벨기에 왕립미술관 · Royal Museums of Fine Arts of Belgium</p>
 </div>
+
+이 그림은 마그리트의 그림이다. 2019년 브뤼셀 벨기에 왕립미술관에서 열린 〈Dalí & Magritte〉 전시의 도록이라서 두 사람의 그림이 같이 실려 있다.
+
+초록 들판 한가운데 돌 모양이 뚫려 있고 그 속에는 푸른 하늘과 황량한 흙바닥이 들어 있다. 어떤 프레임을 통해서 풍경이 보인다는 표현은 같다. 다만 달리 그림에서 풍경이 담긴 프레임이 사람의 형태라면 여기는 돌 모양이다. 나는 이걸 돌, 사물이 본 풍경이라 이해했다. 
+
+풍경에 위치한 사물 역시, 풍경에 위치한 것이 아니라 풍경을 보는 주체이기도 하다. 그리고 어떠한 순간에 그 돌조차 그 순간 그 풍경이 되어 남는다. 한 순간을 향유할 때, 사람뿐만이 아니라 사물도 스냅샷처럼 그 순간 자체가 되는 것이다.
 
 🎁 달리의 그림을 더 보고 싶다면<br>
 [https://www.boijmans.nl/en/collection/artworks/4292](https://www.boijmans.nl/en/collection/artworks/4292){:target="_blank" rel="noopener"}
