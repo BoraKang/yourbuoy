@@ -2,7 +2,8 @@
   yourBuoy 익명 댓글. 백엔드는 Cloudflare Workers + D1 (tools/comments-worker).
   - 로그인 없이 이름만 적으면 남길 수 있다.
   - _data/comments.yml 의 옛 댓글(Disqus 이전분)을 위에 먼저 그리고, 새 댓글을 이어 붙인다.
-  - 관리자 모드: 주소 끝에 ?admin=1 을 붙이면 토큰을 물어보고, 이후 글쓴이 배지와 삭제 버튼이 생긴다.
+  - 관리자 모드: 주소 끝에 ?admin=1 을 붙이면 토큰을 물어보고, 이후 글쓴이 배지와 삭제·답글 버튼이 생긴다.
+  - 관리자 답글은 실명 대신 AUTHOR_NAME(부이)으로 올린다.
 {%- endcomment -%}
 
 {%- assign _api = site.comments.custom.api_url -%}
@@ -126,6 +127,8 @@
   }
 
   var TOKEN_KEY = 'yb_admin_token';
+  /* 관리자(글쓴이)가 답글·댓글을 남길 때 쓰는 이름. 실명을 드러내지 않는다. */
+  var AUTHOR_NAME = '부이';
   var MINE_KEY = 'yb_my_comments';
   var token = recall(TOKEN_KEY);
 
@@ -151,6 +154,8 @@
     adminBox.hidden = !(wanted || token);
     adminForm.hidden = Boolean(token);
     adminOn.hidden = !token;
+    /* 관리자면 본 댓글 폼 이름 칸도 미리 채워둔다. */
+    if (token && !form.name.value) form.name.value = AUTHOR_NAME;
   }
 
   adminForm.addEventListener('submit', function (e) {
@@ -301,6 +306,22 @@
         tools.appendChild(note);
       }
 
+      /* 답글은 한 단계만 단다. 화면이 최상위 댓글 아래에만 답글을 그리기 때문이다. */
+      if (token && !c.parent_id) {
+        var replyBtn = document.createElement('button');
+        replyBtn.type = 'button';
+        replyBtn.className = 'yb-c__tool';
+        replyBtn.textContent = '답글';
+        replyBtn.addEventListener('click', function () {
+          var open = box.querySelector(':scope > .yb-c__reply-form');
+          if (open) { open.querySelector('textarea').focus(); return; }
+          var rf = buildReplyForm(c);
+          tools.insertAdjacentElement('afterend', rf);
+          rf.querySelector('textarea').focus();
+        });
+        tools.appendChild(replyBtn);
+      }
+
       if (token && !c.approved) {
         var ok = document.createElement('button');
         ok.type = 'button';
@@ -312,6 +333,71 @@
       box.appendChild(tools);
     }
     return box;
+  }
+
+  /* 관리자 답글 입력칸. 이름은 AUTHOR_NAME 으로 고정한다. */
+  function buildReplyForm(parent) {
+    var rf = document.createElement('form');
+    rf.className = 'yb-c__reply-form';
+    rf.noValidate = true;
+
+    var label = document.createElement('label');
+    label.className = 'yb-c__reply-label';
+    label.textContent = AUTHOR_NAME + '(으)로 답글';
+    var ta = document.createElement('textarea');
+    ta.className = 'yb-cform__textarea';
+    ta.rows = 3;
+    ta.maxLength = 2000;
+    ta.placeholder = parent.name + '님께 답글';
+    label.appendChild(ta);
+
+    var row = document.createElement('div');
+    row.className = 'yb-c__tools';
+    var send = document.createElement('button');
+    send.type = 'submit';
+    send.className = 'yb-c__tool yb-c__tool--danger';
+    send.textContent = '답글 등록';
+    var cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'yb-c__tool';
+    cancel.textContent = '취소';
+    var msg = document.createElement('span');
+    msg.className = 'yb-c__reply-msg';
+    row.appendChild(send);
+    row.appendChild(cancel);
+    row.appendChild(msg);
+
+    rf.appendChild(label);
+    rf.appendChild(row);
+
+    cancel.addEventListener('click', function () { rf.remove(); });
+    rf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = ta.value.trim();
+      if (!text) { msg.textContent = '내용을 입력해주세요.'; ta.focus(); return; }
+      send.disabled = true;
+      msg.textContent = '보내는 중…';
+      fetch(api + '/comments', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({
+          page: pageId,
+          parent_id: parent.id,
+          name: AUTHOR_NAME,
+          message: text,
+          website: '',
+          rendered_at: renderedAt
+        })
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) { msg.textContent = res.d.error || '등록하지 못했습니다.'; send.disabled = false; return; }
+          say('답글을 남겼습니다.');
+          load();
+        })
+        .catch(function () { msg.textContent = '등록하지 못했습니다. 잠시 후 다시 시도해주세요.'; send.disabled = false; });
+    });
+    return rf;
   }
 
   /* 승인 대기 중이라 공개 목록에 없는 내 댓글을 따로 불러온다. */

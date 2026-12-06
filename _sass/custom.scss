@@ -1609,6 +1609,22 @@ body ::-moz-selection { background: #bfe8ee; color: #0b2b33; }
   display: inline-flex;
   gap: 8px;
 }
+/* 관리자 답글 입력칸 */
+.yb-c__reply-form {
+  margin-top: 10px;
+  .yb-cform__textarea { min-height: 72px; margin-top: 6px; }
+}
+.yb-c__reply-label {
+  display: block;
+  font-size: 12px;
+  color: $yb-meta;
+}
+.yb-c__reply-msg {
+  align-self: center;
+  font-size: 12px;
+  color: $yb-meta;
+}
+.yb-c__tool:disabled { opacity: .55; cursor: default; }
 /* display 를 지정한 요소는 hidden 속성만으로 숨겨지지 않는다. 명시적으로 눌러준다. */
 .yb-c__confirm[hidden],
 .yb-admin[hidden],
